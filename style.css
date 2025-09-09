@@ -1,0 +1,223 @@
+/* ---------- CSS Variables ---------- */
+:root {
+  --primary-color: #4b0082;      /* Deep Purple */
+  --secondary-color: #5e3b8a;   /* Medium Purple */
+  --accent-color: #a64ca6;      /* Bright Purple */
+  --bg-light: #f9f6ff;          /* Soft Lavender */
+  --box-bg: #ede7f6;            /* Light Purple Boxes */
+  --text-color: #2c2c2c;
+  --max-width: 1000px;
+  --transition: all 0.3s ease;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  background: var(--bg-light);
+  color: var(--text-color);
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 1.2rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header nav {
+  margin-top: 10px;
+}
+
+header nav a {
+  color: #fff;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+header nav a:hover {
+  color: var(--accent-color);
+}
+
+#toggle-theme {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  background: var(--accent-color);
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+#toggle-theme:hover {
+  background: #7a1f7a;
+}
+
+/* ---------- Sections ---------- */
+section {
+  padding: 2rem;
+  max-width: var(--max-width);
+  margin: auto;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  color: var(--secondary-color);
+  border-bottom: 2px solid var(--accent-color);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* ---------- About ---------- */
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.about-container img {
+  border-radius: 50%;
+  max-width: 150px;
+  border: 4px solid var(--accent-color);
+  transition: var(--transition);
+}
+
+.about-container img:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- Skills ---------- */
+#skills ul {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+#skills li {
+  background: var(--box-bg);
+  margin: 8px 0;
+  padding: 10px;
+  border-left: 5px solid var(--accent-color);
+  box-shadow: 0 2px 6px rgba(75, 0, 130, 0.1);
+  border-radius: 5px;
+}
+
+/* ---------- Projects Grid ---------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.projects-grid article {
+  background: var(--box-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(75, 0, 130, 0.15);
+  transition: var(--transition);
+}
+
+.projects-grid article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(75, 0, 130, 0.25);
+}
+
+/* ---------- Contact ---------- */
+#contact a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#contact a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--primary-color);
+  color: #fff;
+  margin-top: 20px;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header nav a {
+    display: inline-block;
+    margin: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+
+  header nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .about-container img {
+    max-width: 120px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* ---------- Dark Mode ---------- */
+body.dark {
+  background: #1a1a1a;
+  color: #eee;
+}
+
+body.dark header,
+body.dark footer {
+  background: #2a003f;
+}
+
+body.dark h2 {
+  color: #d9a9ff;
+  border-bottom-color: #d9a9ff;
+}
+
+body.dark .projects-grid article,
+body.dark #skills li {
+  background: #3b1c59;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+body.dark a {
+  color: #d9a9ff;
+}
